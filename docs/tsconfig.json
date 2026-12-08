@@ -1,0 +1,12 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist"],
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    // Mirrors the Vite alias in astro.config.mjs.
+    "paths": {
+      "use-media-recording": ["../src/index.ts"]
+    }
+  }
+}

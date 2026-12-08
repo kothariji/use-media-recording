@@ -1,0 +1,24 @@
+---
+title: Live demo
+description: use-media-recording and use-media-stream, wired to your real camera.
+---
+
+import Playground from '../../components/Playground.tsx';
+
+Every option and function, running against your camera. Nothing leaves your browser: chunks are
+counted and listed, not uploaded.
+
+:::tip[Things to try]
+- Record, **pause** for a while, resume — `duration` skips the pause.
+- Set a **timeslice** and watch chunks arrive in the log, then stop and see the one marked final.
+- Record and press **Unmount** — the log still shows the final chunk and `onStop('unmount')`.
+- Record and turn the camera off — the recording stops with `stream-changed`.
+:::
+
+<div data-wide class="not-content">
+  <Playground client:only="react" />
+</div>
+
+The source is
+[`docs/src/components/Playground.tsx`](https://github.com/kothariji/use-media-recording/blob/master/docs/src/components/Playground.tsx).
+It imports the package source through a Vite alias, so it runs the real hook.

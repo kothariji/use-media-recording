@@ -1,0 +1,89 @@
+{
+  "name": "use-media-recording",
+  "version": "1.0.0",
+  "description": "React hook for recording a MediaStream: pause and resume, chunked uploads, size and duration limits, and cleanup on unmount. Pairs with use-media-stream.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./lib/esm/index.d.ts",
+        "default": "./lib/esm/index.js"
+      },
+      "require": {
+        "types": "./lib/cjs/index.d.ts",
+        "default": "./lib/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "lib/cjs/index.js",
+  "module": "lib/esm/index.js",
+  "types": "lib/esm/index.d.ts",
+  "sideEffects": false,
+  "files": [
+    "lib",
+    "LICENSE",
+    "README.md"
+  ],
+  "workspaces": [
+    "docs"
+  ],
+  "scripts": {
+    "build": "npm run clean && npm run build:esm && npm run build:cjs",
+    "clean": "node scripts/clean.mjs",
+    "build:esm": "tsc -p tsconfig.build.json",
+    "build:cjs": "tsc -p tsconfig.cjs.json && node scripts/mark-cjs.mjs",
+    "check": "npm run typecheck && npm test",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage --coverage.include=src/**",
+    "verify:package": "npm run build && node scripts/verify-package.mjs",
+    "docs": "npm run dev --workspace docs",
+    "docs:stop": "npm run dev:stop --workspace docs",
+    "docs:build": "npm run build --workspace docs",
+    "typecheck": "tsc --noEmit",
+    "prepare": "npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "react",
+    "react-hook",
+    "media-recorder",
+    "mediarecorder",
+    "recording",
+    "video-recording",
+    "audio-recording",
+    "media-stream",
+    "webrtc",
+    "proctoring"
+  ],
+  "author": "Dhruv Kothari <kotharidhruv25@gmail.com>",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/kothariji/use-media-recording/issues"
+  },
+  "homepage": "https://kothariji.github.io/use-media-recording/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kothariji/use-media-recording.git"
+  },
+  "dependencies": {
+    "use-media-stream": "^2.0.2"
+  },
+  "peerDependencies": {
+    "react": ">=16.8"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.2",
+    "@types/node": "^26.2.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "@vitest/coverage-v8": "^4.1.10",
+    "happy-dom": "^20.11.2",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.10"
+  }
+}

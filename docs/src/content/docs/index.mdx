@@ -1,0 +1,57 @@
+---
+title: use-media-recording
+description: A React hook for recording a MediaStream, built for long, must-not-lose sessions.
+template: splash
+hero:
+  tagline: Record any <code>MediaStream</code> in React — with pause and resume, chunked uploads, limits, and a recorder that stops itself when it should.
+  actions:
+    - text: Get started
+      link: ./installation/
+      icon: right-arrow
+    - text: Live demo
+      link: ./demo/
+      icon: laptop
+      variant: minimal
+    - text: GitHub
+      link: https://github.com/kothariji/use-media-recording
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid, Code, LinkCard } from '@astrojs/starlight/components';
+
+<Code code="npm install use-media-recording" lang="sh" />
+
+`MediaRecorder` is easy to start and easy to get wrong: a recording that keeps running after the
+component unmounts, a camera unplugged mid-session that silently produces a broken file, two hours
+of video held in memory until the tab crashes and takes all of it.
+
+This hook handles that lifecycle. It records the stream you give it — usually from
+[`use-media-stream`](https://kothariji.github.io/use-media-stream/), which comes with it.
+
+<CardGrid>
+  <Card title="Upload while you record" icon="rocket">
+    Numbered chunks every few seconds, through `onChunk`. A crash loses seconds, not the session.
+  </Card>
+  <Card title="Knows why it stopped" icon="information">
+    `stopReason` tells a manual stop from a time limit, a size limit, an unplugged camera, or an unmount.
+  </Card>
+  <Card title="Pause that means pause" icon="setting">
+    `duration` and `maxDuration` count recorded time only.
+  </Card>
+  <Card title="Picks a format that plays" icon="seti:video">
+    WebM where supported, MP4 on Safari, audio formats for audio-only streams.
+  </Card>
+  <Card title="Snapshots" icon="seti:image">
+    `captureFrame()` grabs a still from any stream — proctoring photos, thumbnails.
+  </Card>
+  <Card title="Small, typed, tested" icon="approve-check">
+    About 5 KB gzipped, tree-shakable, ESM and CommonJS, 100% branch coverage.
+  </Card>
+</CardGrid>
+
+## Next steps
+
+<LinkCard title="Quick start" description="A working recorder in about twenty lines." href="./quick-start/" />
+<LinkCard title="Uploading chunks" description="Stream a long recording to your server as it happens." href="./guides/uploading-chunks/" />
+<LinkCard title="Live demo" description="Every option, wired to your camera, in your browser." href="./demo/" />
