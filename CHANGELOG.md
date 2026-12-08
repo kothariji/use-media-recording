@@ -1,4 +1,4 @@
-# [1.0.0](https://github.com/kothariji/use-media-recording/compare/v0.0.0...v1.0.0) (2026-12-08)
+# [1.0.0](https://github.com/kothariji/use-media-recording/releases/tag/v1.0.0) (2026-12-08)
 
 First release.
 
